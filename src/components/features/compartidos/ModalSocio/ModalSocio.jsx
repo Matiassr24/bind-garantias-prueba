@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useFormContext, useFormState } from "react-hook-form";
 import { FiUser, FiX } from "react-icons/fi";
-import { InputFlotante, Button, CargaArchivos } from "../../../ui";
-import { useEscape } from "../../../../hooks/useEscape";
+import { InputFlotante, Button, CargaArchivos, Modal } from "../../../ui";
 import styles from "./ModalSocio.module.css";
 
 export default function ModalSocio({
@@ -27,7 +26,6 @@ export default function ModalSocio({
   const isMounted = useRef(false);
 
   const isModalOpen = socioIndex !== null;
-  useEscape(onCerrar, isModalOpen);
 
   useEffect(() => {
     if (socioIndex === null) return;
@@ -102,25 +100,21 @@ export default function ModalSocio({
     );
   };
 
-  const handleOverlayMouseDown = (e) => {
-    if (e.target === e.currentTarget) {
-      onCerrar();
-    }
-  };
-
-  if (!isModalOpen || !socio) return null;
+  if (!socio) return null;
 
   return (
-    <div className={styles.overlay} onMouseDown={handleOverlayMouseDown}>
-      <div
-        className={styles.modalContainer}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button className={styles.btnClose} onClick={onCerrar}>
-          <FiX size={20} />
-        </button>
+    <Modal
+      isOpen={isModalOpen}
+      onClose={onCerrar}
+      hideCloseButton={true}
+      className={styles.modalContainer}
+      maxWidth="600px"
+    >
+      <button className={styles.btnClose} onClick={onCerrar}>
+        <FiX size={20} />
+      </button>
 
-        <div className={styles.body}>
+      <div className={styles.body}>
           <div className={styles.iconWrapper}>
             <FiUser size={30} />
           </div>
@@ -194,16 +188,15 @@ export default function ModalSocio({
             </div>
           </div>
 
-          <div className={styles.actions}>
-            <Button type="button" variant="outline" onClick={onCerrar}>
-              CANCELAR
-            </Button>
-            <Button type="button" variant="primary" onClick={onGuardar}>
-              GUARDAR DATOS
-            </Button>
-          </div>
+        <div className={styles.actions}>
+          <Button type="button" variant="outline" onClick={onCerrar}>
+            CANCELAR
+          </Button>
+          <Button type="button" variant="primary" onClick={onGuardar}>
+            GUARDAR DATOS
+          </Button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

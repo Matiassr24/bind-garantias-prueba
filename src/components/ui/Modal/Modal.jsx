@@ -8,7 +8,9 @@ export const Modal = React.memo(({
   onClose, 
   title, 
   children, 
-  maxWidth = '600px'
+  maxWidth = '600px',
+  hideCloseButton = false,
+  className = ''
 }) => {
   
   useEffect(() => {
@@ -34,28 +36,28 @@ export const Modal = React.memo(({
   if (!isOpen) return null;
 
   return createPortal(
-    <div className={styles.overlay} onClick={onClose} role="presentation">
+    <div className={styles.overlay} onMouseDown={onClose} role="presentation">
       <div 
-        className={styles.modalBox} 
+        className={`${styles.modalBox} ${className}`}
         style={{ maxWidth }}
-        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? "modal-title" : undefined}
       >
-        <button 
-          className={styles.closeButton} 
-          onClick={onClose} 
-          aria-label="Cerrar modal"
-        >
-          <FiX />
-        </button>
+        {!hideCloseButton && (
+          <button
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Cerrar modal"
+          >
+            <FiX />
+          </button>
+        )}
         
         {title && <h2 id="modal-title" className={styles.title}>{title}</h2>}
         
-        <div>
-          {children}
-        </div>
+        {children}
       </div>
     </div>,
     document.body
