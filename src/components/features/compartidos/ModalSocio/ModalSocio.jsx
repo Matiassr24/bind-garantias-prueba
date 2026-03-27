@@ -186,15 +186,11 @@ export default function ModalSocio({
                 "Imagen clara y legible",
               )}
             </div>
+          <div className={styles.actions}>
+            <Button type="button" variant="primary" onClick={onGuardar}>
+              GUARDAR DATOS
+            </Button>
           </div>
-
-        <div className={styles.actions}>
-          <Button type="button" variant="outline" onClick={onCerrar}>
-            CANCELAR
-          </Button>
-          <Button type="button" variant="primary" onClick={onGuardar}>
-            GUARDAR DATOS
-          </Button>
         </div>
       </div>
     </Modal>

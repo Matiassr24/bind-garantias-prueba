@@ -6,9 +6,8 @@ import {
   FiMessageSquare,
 } from "react-icons/fi";
 import { useFormContext } from "react-hook-form";
-import { Button, InputFlotante } from "../../../ui";
+import { Button, InputFlotante, Modal } from "../../../ui";
 import styles from "./ModalContacto.module.css";
-import { useEscape } from "../../../../hooks/useEscape";
 
 export default function ModalContacto({ isOpen, onClose, onGuardar }) {
   const { getValues, setValue } = useFormContext();
@@ -36,10 +35,6 @@ export default function ModalContacto({ isOpen, onClose, onGuardar }) {
     setCodigoSms("");
     onClose();
   };
-
-  useEscape(handleClose, isOpen);
-
-  if (!isOpen) return null;
 
   const errorCel =
     intentoSolicitarSms && celLocal.length < 10
@@ -74,24 +69,25 @@ export default function ModalContacto({ isOpen, onClose, onGuardar }) {
     }
   };
 
-  const handleOverlayMouseDown = (e) => {
-    if (e.target === e.currentTarget) handleClose();
-  };
-
   return (
-    <div className={styles.overlay} onMouseDown={handleOverlayMouseDown}>
-      <div className={styles.modalContainer}>
-        {!procesando && (
-          <button
-            className={styles.btnClose}
-            onClick={handleClose}
-            aria-label="Cerrar"
-          >
-            <FiX size={20} />
-          </button>
-        )}
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      hideCloseButton={true}
+      className={styles.modalContainer}
+      maxWidth="600px"
+    >
+      {!procesando && (
+        <button
+          className={styles.btnClose}
+          onClick={handleClose}
+          aria-label="Cerrar"
+        >
+          <FiX size={20} />
+        </button>
+      )}
 
-        <div className={styles.body}>
+      <div className={styles.body}>
           {fase === "ingresar" && (
             <>
               <div className={styles.iconWrapper}>
@@ -185,8 +181,7 @@ export default function ModalContacto({ isOpen, onClose, onGuardar }) {
               </p>
             </div>
           )}
-        </div>
       </div>
-    </div>
+    </Modal>
   );
 }
