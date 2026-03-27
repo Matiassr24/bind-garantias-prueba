@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FiTrendingUp,
@@ -9,6 +9,7 @@ import {
 } from "react-icons/fi";
 import { TbFileInvoice } from "react-icons/tb";
 import { Button } from "../components/ui";
+import Spinner from "../components/ui/Spinner/Spinner";
 import styles from "./Inicio.module.css";
 
 // Mocks
@@ -31,9 +32,22 @@ const solicitudesRecientes = [
 
 export default function Inicio() {
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleNuevaOperacion = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      navigate("/pagare");
+    }, 1500);
+  };
 
   return (
     <div className={styles.inicioPage}>
+      {isLoading && (
+        <div className={styles.overlaySpinner}>
+          <Spinner size={80} />
+        </div>
+      )}
       <main className={styles.inicioMainContainer}>
         <div className={styles.inicioContentWrapper}>
           
@@ -44,9 +58,9 @@ export default function Inicio() {
                 Aquí tenés el resumen de tus líneas de crédito.
               </p>
             </div>
-            <Button variant="primary" onClick={() => navigate("/pagare")}>
+            <Button variant="primary" onClick={handleNuevaOperacion} disabled={isLoading}>
               <FiPlusCircle size={18} style={{ marginRight: "8px" }} />
-              NUEVA OPERACIÓN
+              {isLoading ? "CARGANDO..." : "NUEVA OPERACIÓN"}
             </Button>
           </header>
 
