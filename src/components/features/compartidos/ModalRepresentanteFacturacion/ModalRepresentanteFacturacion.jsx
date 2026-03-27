@@ -129,17 +129,12 @@ export const ModalRepresentanteFacturacion = ({
                       }
                       error={errorApoCuit}
                       {...restCuit}
-                      value={apoCuitIngresado}
                       onChange={(e) => {
                         const limpio = e.target.value
                           .replace(/\D/g, "")
                           .slice(0, 11);
                         e.target.value = limpio;
                         onChange(e);
-                        setValue("apoCuit", limpio, {
-                          shouldValidate: true,
-                          shouldDirty: true,
-                        });
 
                         if (errorApoCuit) setErrorApoCuit("");
                       }}
