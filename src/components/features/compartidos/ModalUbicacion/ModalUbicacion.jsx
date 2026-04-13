@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { FiMapPin, FiX } from "react-icons/fi";
 import { useFormContext } from "react-hook-form";
-import { Button, InputFlotante } from "../../../ui";
+import { Button, InputFlotante, Modal } from "../../../ui";
 import styles from "./ModalUbicacion.module.css";
-import { useEscape } from "../../../../hooks/useEscape";
 
 export default function ModalUbicacion({ isOpen, onClose, onGuardar }) {
   const { getValues, setValue, trigger } = useFormContext();
@@ -13,8 +12,6 @@ export default function ModalUbicacion({ isOpen, onClose, onGuardar }) {
   const [locLocal, setLocLocal] = useState("");
   const [intentoGuardar, setIntentoGuardar] = useState(false);
 
-  useEscape(onClose, isOpen);
-
   useEffect(() => {
     if (isOpen) {
       setDirLocal(getValues("direccion") || "");
@@ -23,8 +20,6 @@ export default function ModalUbicacion({ isOpen, onClose, onGuardar }) {
       setIntentoGuardar(false);
     }
   }, [isOpen, getValues]);
-
-  if (!isOpen) return null;
 
   const errorDir =
     intentoGuardar && dirLocal.trim().length < 5 ? "Mínimo 5 caracteres" : null;
@@ -62,18 +57,19 @@ export default function ModalUbicacion({ isOpen, onClose, onGuardar }) {
     }
   };
 
-  const handleOverlayMouseDown = (e) => {
-    if (e.target === e.currentTarget) onClose();
-  };
-
   return (
-    <div className={styles.overlay} onMouseDown={handleOverlayMouseDown}>
-      <div className={styles.modalContainer}>
-        <button className={styles.btnClose} onClick={onClose}>
-          <FiX size={20} />
-        </button>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      hideCloseButton={true}
+      className={styles.modalContainer}
+      maxWidth="600px"
+    >
+      <button className={styles.btnClose} onClick={onClose}>
+        <FiX size={20} />
+      </button>
 
-        <div className={styles.body}>
+      <div className={styles.body}>
           <div className={styles.iconWrapper}>
             <FiMapPin size={30} />
           </div>
@@ -117,9 +113,8 @@ export default function ModalUbicacion({ isOpen, onClose, onGuardar }) {
             >
               GUARDAR DATOS
             </Button>
-          </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

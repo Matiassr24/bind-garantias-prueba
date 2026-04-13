@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { useFormContext, useFormState } from "react-hook-form";
 import { FiCheckCircle, FiEdit, FiBriefcase, FiX } from "react-icons/fi";
-import { InputFlotante, Button, BotonVolver } from "../../../ui";
+import { InputFlotante, Button, BotonVolver, Modal } from "../../../ui";
 import styles from "./ModalRepresentanteFacturacion.module.css";
-import { useEscape } from "../../../../hooks/useEscape";
 
 export const ModalRepresentanteFacturacion = ({
   isOpen,
@@ -24,8 +23,6 @@ export const ModalRepresentanteFacturacion = ({
   const apoCuitIngresado = watch("apoCuit") || "";
   const apoEmailVal = watch("apoEmail") || "";
   const apoCelVal = watch("apoCelular") || "";
-
-  useEscape(onClose, isOpen);
 
   const validarCUIT = (cuit) => {
     if (!cuit) return false;
@@ -87,27 +84,21 @@ export const ModalRepresentanteFacturacion = ({
     apoCelVal.replace(/\D/g, "").length === 10 &&
     (dirtyFields.apoCelular || intentoGuardarApo);
 
-  const handleOverlayMouseDown = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
-  if (!isOpen) return null;
-
   const { onChange: onCelChange, ...restCel } = register("apoCelular");
 
   return (
-    <div className={styles.overlay} onMouseDown={handleOverlayMouseDown}>
-      <div
-        className={styles.modalContainer}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button className={styles.btnClose} onClick={onClose}>
-          <FiX size={20} />
-        </button>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      hideCloseButton={true}
+      className={styles.modalContainer}
+      maxWidth="600px"
+    >
+      <button className={styles.btnClose} onClick={onClose}>
+        <FiX size={20} />
+      </button>
 
-        <div className={styles.body}>
+      <div className={styles.body}>
           <div className={styles.iconWrapper}>
             <FiBriefcase size={30} />
           </div>
@@ -138,17 +129,12 @@ export const ModalRepresentanteFacturacion = ({
                       }
                       error={errorApoCuit}
                       {...restCuit}
-                      value={apoCuitIngresado}
                       onChange={(e) => {
                         const limpio = e.target.value
                           .replace(/\D/g, "")
                           .slice(0, 11);
                         e.target.value = limpio;
                         onChange(e);
-                        setValue("apoCuit", limpio, {
-                          shouldValidate: true,
-                          shouldDirty: true,
-                        });
 
                         if (errorApoCuit) setErrorApoCuit("");
                       }}
@@ -274,7 +260,6 @@ export const ModalRepresentanteFacturacion = ({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 };
